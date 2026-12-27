@@ -2,1412 +2,706 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sushant Chalise — Researcher · Engineer · Educator</title>
-  <meta name="description" content="Sushant Chalise — Computer Vision & AI researcher, Instructor and System Administrator at Pulchowk Campus, IOE, Tribhuvan University, Nepal.">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
-
-  <!-- Existing libs (keep paths as-is) -->
-  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
-  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-  <link href="lib/magnific-popup/magnific-popup.css" rel="stylesheet">
-  <link rel="shortcut icon" href="images/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sushant Chalise, computer vision for structures and heritage</title>
+  <meta name="description" content="Sushant Chalise tracks how civil structures move using cameras and printed markers. Instructor and system administrator at Pulchowk Campus, Tribhuvan University, Nepal.">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
-    /* ════════════════════════════════════════
-       TOKENS
-    ════════════════════════════════════════ */
     :root {
-      --ink:       #0e1117;
-      --ink-soft:  #3a3f4a;
-      --ink-muted: #6e7585;
-      --paper:     #f8f7f4;
-      --paper-2:   #ffffff;
-      --rule:      #e4e2dc;
-      --accent:    #1a56db;
-      --accent-lt: #dbeafe;
-      --accent-dk: #1e40af;
-      --gold:      #d97706;
-      --gold-lt:   #fef3c7;
-      --green:     #059669;
-      --green-lt:  #d1fae5;
-      --red:       #dc2626;
-
-      --ff-serif: 'DM Serif Display', Georgia, serif;
-      --ff-sans:  'DM Sans', system-ui, sans-serif;
-
-      --r-sm: 4px;
-      --r-md: 8px;
-      --r-lg: 16px;
-
-      --shadow-sm: 0 1px 3px rgba(14,17,23,.07), 0 1px 2px rgba(14,17,23,.05);
-      --shadow-md: 0 4px 16px rgba(14,17,23,.09), 0 2px 6px rgba(14,17,23,.06);
-      --shadow-lg: 0 16px 48px rgba(14,17,23,.12), 0 4px 12px rgba(14,17,23,.07);
+      --page: #f3f5f5;
+      --card: #ffffff;
+      --raised: #e7ebeb;
+      --line: rgba(21, 25, 26, .1);
+      --text: #15191a;
+      --text-2: #4a5254;
+      --text-3: #636c6f;
+      --accent: #bf3320;          /* survey target red */
+      --screen: #15191a;          /* the camera view */
+      --screen-line: rgba(237, 241, 241, .1);
+      --screen-text: #edf1f1;
+      --screen-text-2: #a0a9ab;
+      --track: #ff6a52;           /* the same red, on dark */
+      --sans: "IBM Plex Sans", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease: 160ms cubic-bezier(.22, 1, .36, 1);
     }
 
-    /* ════════════════════════════════════════
-       RESET & BASE
-    ════════════════════════════════════════ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
-      font-family: var(--ff-sans);
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.65;
-      overflow-x: hidden;
+      font: 400 16px/26px var(--sans);
+      color: var(--text);
+      background: var(--page);
       -webkit-font-smoothing: antialiased;
     }
-
-    img { display: block; max-width: 100%; }
+    img, svg { display: block; max-width: 100%; }
+    ul { list-style: none; }
+    h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+    p { color: var(--text-2); text-wrap: pretty; }
     a { color: inherit; text-decoration: none; }
-
-    /* ════════════════════════════════════════
-       UTILITY
-    ════════════════════════════════════════ */
-    .container-w { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
-    .container-narrow { max-width: 720px; margin: 0 auto; padding: 0 2rem; }
-    .section-pad { padding: 6rem 0; }
-    .section-pad-sm { padding: 4rem 0; }
-
-    .tag {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
-      text-transform: uppercase; padding: 0.25rem 0.7rem;
-      border-radius: 99px;
-    }
-    .tag-blue  { background: var(--accent-lt); color: var(--accent-dk); }
-    .tag-gold  { background: var(--gold-lt);   color: #92400e; }
-    .tag-green { background: var(--green-lt);  color: #065f46; }
-    .tag-ink   { background: var(--ink); color: #fff; }
-
-    .eyebrow {
-      display: block; font-size: 0.72rem; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 0.75rem;
-    }
-
-    .section-title {
-      font-family: var(--ff-serif);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 400; line-height: 1.15;
-      color: var(--ink); margin-bottom: 1rem;
-    }
-
-    .section-subtitle {
-      font-size: 1.05rem; color: var(--ink-soft);
-      font-weight: 300; line-height: 1.75;
-      max-width: 56ch;
-    }
-
-    .divider { height: 1px; background: var(--rule); margin: 0; }
-
-    /* reveal animation */
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal.up { opacity: 1; transform: translateY(0); }
-    .reveal-d1 { transition-delay: .1s; }
-    .reveal-d2 { transition-delay: .2s; }
-    .reveal-d3 { transition-delay: .3s; }
-
-    /* ════════════════════════════════════════
-       NAVBAR
-    ════════════════════════════════════════ */
-    #nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      background: rgba(248,247,244,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--rule);
-      transition: box-shadow .3s;
-    }
-    #nav.scrolled { box-shadow: var(--shadow-sm); }
-
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 60px; max-width: 1100px; margin: 0 auto; padding: 0 2rem;
-    }
-
-    .nav-brand {
-      font-family: var(--ff-serif); font-size: 1.15rem;
-      color: var(--ink); font-style: italic;
-    }
-
-    .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
-    .nav-links a {
-      font-size: 0.85rem; font-weight: 500; padding: 0.4rem 0.85rem;
-      border-radius: var(--r-sm); color: var(--ink-soft);
-      transition: color .2s, background .2s;
-    }
-    .nav-links a:hover { color: var(--ink); background: rgba(14,17,23,.05); }
-
-    .nav-cta {
-      font-size: 0.82rem; font-weight: 600; padding: 0.45rem 1.1rem;
-      background: var(--ink); color: #fff; border-radius: var(--r-sm);
-      transition: background .2s;
-    }
-    .nav-cta:hover { background: var(--accent); color: #fff; }
-
-    .nav-mobile-btn {
-      display: none; background: none; border: none; cursor: pointer;
-      font-size: 1.4rem; color: var(--ink);
-    }
-
-    /* ════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════ */
-    #hero {
-      padding-top: 100px;
-      min-height: 100vh;
-      display: flex; align-items: center;
-      background: var(--paper);
-      position: relative; overflow: hidden;
-    }
-
-    /* Subtle grid texture */
-    #hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(14,17,23,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(14,17,23,.04) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 5rem; align-items: center;
-    }
-
-    .hero-kicker {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--accent);
-      border: 1px solid var(--accent-lt);
-      background: var(--accent-lt); padding: 0.3rem 0.8rem;
-      border-radius: 99px; margin-bottom: 1.5rem;
-    }
-    .hero-kicker::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-
-    .hero-name {
-      font-family: var(--ff-serif);
-      font-size: clamp(3rem, 6vw, 5rem);
-      line-height: 1.05; font-weight: 400;
-      color: var(--ink); margin-bottom: 0.5rem;
-    }
-
-    .hero-name em { font-style: italic; color: var(--accent); }
-
-    .hero-role {
-      font-size: 1.1rem; font-weight: 300; color: var(--ink-soft);
-      letter-spacing: 0.02em; margin-bottom: 1.75rem;
-    }
-
-    .hero-role span { color: var(--ink); font-weight: 500; }
-
-    .hero-bio {
-      font-size: 1rem; color: var(--ink-soft); line-height: 1.8;
-      max-width: 52ch; margin-bottom: 2rem; font-weight: 300;
-    }
-
-    .hero-stats {
-      display: flex; gap: 2rem; margin-bottom: 2.5rem;
-      padding: 1.25rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-    }
-
-    .stat-num {
-      font-family: var(--ff-serif); font-size: 1.9rem;
-      color: var(--ink); line-height: 1;
-    }
-    .stat-label { font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.2rem; font-weight: 400; }
-
-    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--ink); color: #fff;
-      font-size: 0.88rem; font-weight: 600; padding: 0.7rem 1.4rem;
-      border-radius: var(--r-sm); transition: background .2s;
-    }
-    .btn-primary:hover { background: var(--accent); }
-
-    .btn-outline {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      border: 1.5px solid var(--rule); color: var(--ink-soft);
-      font-size: 0.88rem; font-weight: 500; padding: 0.7rem 1.4rem;
-      border-radius: var(--r-sm); transition: border-color .2s, color .2s;
-    }
-    .btn-outline:hover { border-color: var(--ink); color: var(--ink); }
-
-    /* Hero image card */
-    .hero-image-wrap {
-      position: relative;
-    }
-
-    .hero-photo {
-      width: 100%; aspect-ratio: 4/5;
-      object-fit: cover; object-position: center top;
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .hero-badge {
-      position: absolute; bottom: -1.5rem; left: -1.5rem;
-      background: var(--paper-2); border: 1px solid var(--rule);
-      border-radius: var(--r-md); padding: 1rem 1.25rem;
-      box-shadow: var(--shadow-md);
-      display: flex; align-items: center; gap: 0.75rem;
-    }
-
-    .hero-badge-icon {
-      width: 40px; height: 40px; border-radius: var(--r-sm);
-      background: var(--gold-lt); display: flex; align-items: center; justify-content: center;
-      font-size: 1.25rem; flex-shrink: 0;
-    }
-
-    .hero-badge-text strong { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink); }
-    .hero-badge-text span   { font-size: 0.72rem; color: var(--ink-muted); }
-
-    .hero-ieee {
-      position: absolute; top: 1.25rem; right: -1.25rem;
-      background: var(--ink); color: #fff;
-      border-radius: var(--r-sm); padding: 0.6rem 0.9rem;
-      box-shadow: var(--shadow-md);
-      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
-      text-transform: uppercase; text-align: center; line-height: 1.3;
-    }
-
-    /* Social row */
-    .hero-social { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
-    .soc-btn {
-      width: 36px; height: 36px; border-radius: var(--r-sm);
-      border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center;
-      color: var(--ink-muted); font-size: 1rem;
-      transition: border-color .2s, color .2s;
-    }
-    .soc-btn:hover { border-color: var(--ink); color: var(--ink); }
-
-    /* ════════════════════════════════════════
-       ABOUT / PROFILE STRIP
-    ════════════════════════════════════════ */
-    #about { background: var(--paper-2); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 2px; border: 1px solid var(--rule); border-radius: var(--r-lg); overflow: hidden;
-      background: var(--rule);
-    }
-
-    .about-cell {
-      background: var(--paper-2); padding: 2rem 1.75rem;
-    }
-
-    .about-cell-icon {
-      font-size: 1.5rem; margin-bottom: 0.75rem;
-    }
-    .about-cell h3 {
-      font-family: var(--ff-serif); font-size: 1.15rem;
-      color: var(--ink); margin-bottom: 0.5rem;
-    }
-    .about-cell p { font-size: 0.9rem; color: var(--ink-soft); font-weight: 300; line-height: 1.7; }
-
-    .about-long {
-      display: grid; grid-template-columns: 3fr 2fr;
-      gap: 4rem; align-items: start; margin-top: 4rem;
-    }
-
-    .about-long p {
-      font-size: 1rem; color: var(--ink-soft); line-height: 1.85;
-      font-weight: 300; margin-bottom: 1.25rem;
-    }
-
-    .about-long p strong { color: var(--ink); font-weight: 500; }
-
-    .skills-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .skill-chip {
-      font-size: 0.78rem; font-weight: 500; padding: 0.28rem 0.75rem;
-      border: 1px solid var(--rule); border-radius: 99px;
-      color: var(--ink-soft); background: var(--paper);
-    }
-
-    /* Timeline (education / experience) */
-    .timeline { display: flex; flex-direction: column; gap: 0; }
-
-    .tl-item {
-      display: grid; grid-template-columns: 110px 1px 1fr;
-      gap: 0 1.25rem; padding-bottom: 2rem;
-    }
-    .tl-item:last-child { padding-bottom: 0; }
-
-    .tl-year {
-      font-size: 0.78rem; font-weight: 600; color: var(--ink-muted);
-      padding-top: 0.2rem; text-align: right; letter-spacing: 0.04em;
-    }
-
-    .tl-line-wrap { display: flex; flex-direction: column; align-items: center; }
-    .tl-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: var(--accent); flex-shrink: 0; margin-top: 0.35rem;
-    }
-    .tl-line { flex: 1; width: 1px; background: var(--rule); margin-top: 4px; }
-    .tl-item:last-child .tl-line { display: none; }
-
-    .tl-body {}
-    .tl-role { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.1rem; }
-    .tl-org  { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 0.35rem; }
-    .tl-desc { font-size: 0.83rem; color: var(--ink-muted); line-height: 1.65; }
-
-    /* ════════════════════════════════════════
-       RESEARCH / PUBLICATIONS
-    ════════════════════════════════════════ */
-    #research { background: var(--ink); }
-    #research .eyebrow { color: #93c5fd; }
-    #research .section-title { color: #fff; }
-    #research .section-subtitle { color: rgba(255,255,255,.55); }
-
-    .research-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1.5px; background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: var(--r-lg); overflow: hidden;
-      margin-top: 3rem;
-    }
-
-    .pub-card {
-      background: #161b27; padding: 2rem 1.75rem;
-      display: flex; flex-direction: column; gap: 0.75rem;
-      transition: background .2s;
-    }
-    .pub-card:hover { background: #1d2438; }
-
-    .pub-year {
-      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: #60a5fa;
-    }
-
-    .pub-title {
-      font-size: 0.95rem; font-weight: 500; color: #f1f5f9;
-      line-height: 1.5;
-    }
-
-    .pub-venue {
-      font-size: 0.8rem; color: rgba(255,255,255,.4);
-      font-style: italic; margin-top: auto; padding-top: 0.5rem;
-      border-top: 1px solid rgba(255,255,255,.06);
-    }
-
-    .pub-authors { font-size: 0.78rem; color: rgba(255,255,255,.3); }
-
-    .pub-link {
-      display: inline-flex; align-items: center; gap: 0.3rem;
-      font-size: 0.75rem; font-weight: 500; color: #60a5fa;
-      transition: color .2s; margin-top: 0.25rem;
-    }
-    .pub-link:hover { color: #93c5fd; }
-
-    /* Erasmus / collaboration highlight banners */
-    .erasmus-banner {
-      margin-top: 3rem;
-      background: linear-gradient(135deg, #1e3a5f 0%, #1a3050 100%);
-      border: 1px solid rgba(96,165,250,.2);
-      border-radius: var(--r-lg); padding: 2.5rem;
-      display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center;
-    }
-
-    .erasmus-flag { font-size: 3rem; }
-
-    .erasmus-body h3 {
-      font-family: var(--ff-serif); font-size: 1.35rem;
-      color: #f1f5f9; margin-bottom: 0.5rem;
-    }
-    .erasmus-body p { font-size: 0.9rem; color: rgba(255,255,255,.55); line-height: 1.75; }
-
-    /* ════════════════════════════════════════
-       WORK / PROJECTS
-    ════════════════════════════════════════ */
-    #work { background: var(--paper); }
-
-    .work-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem; margin-top: 3rem;
-    }
-
-    .work-card {
-      background: var(--paper-2); border: 1px solid var(--rule);
-      border-radius: var(--r-lg); overflow: hidden;
-      transition: box-shadow .25s, transform .25s;
-    }
-    .work-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
-
-    .work-card-img {
-      width: 100%; height: 180px; object-fit: cover;
-      background: var(--rule);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2.5rem; color: var(--ink-muted);
-    }
-
-    .work-card-body { padding: 1.5rem; }
-    .work-card-client { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 0.4rem; }
-    .work-card-title { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.4; }
-    .work-card-desc  { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.65; margin-bottom: 1rem; }
-    .work-card-tags  { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-
-    /* ════════════════════════════════════════
-       AWARDS & PAST EXPERIENCE
-    ════════════════════════════════════════ */
-    #awards { background: var(--paper-2); }
-
-    .awards-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem; margin-top: 3rem;
-    }
-
-    .award-card {
-      border: 1px solid var(--rule); border-radius: var(--r-lg);
-      padding: 1.5rem; position: relative; overflow: hidden;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .award-card:hover { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-lt); }
-
-    .award-pos {
-      font-family: var(--ff-serif); font-size: 2.5rem;
-      color: var(--rule); position: absolute; top: 1rem; right: 1.25rem;
-      line-height: 1;
-    }
-
-    .award-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
-    .award-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.25rem; }
-    .award-event { font-size: 0.82rem; color: var(--ink-soft); }
-    .award-year  { font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.5rem; }
-
-    /* Past experience — same card language, quieter treatment */
-    .past-heading {
-      display: flex; align-items: baseline; gap: 0.75rem;
-      margin-top: 3.5rem; margin-bottom: 0.5rem;
-    }
-    .past-heading h3 {
-      font-family: var(--ff-serif); font-size: 1.4rem; color: var(--ink-soft); font-weight: 400;
-    }
-    .past-heading span {
-      font-size: 0.8rem; color: var(--ink-muted); font-weight: 300;
-    }
-    .past-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem; margin-top: 1.5rem;
-    }
-    .past-card {
-      border: 1px dashed var(--rule); border-radius: var(--r-lg);
-      padding: 1.35rem; background: var(--paper);
-    }
-    .past-year { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
-    .past-title { font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); margin: 0.35rem 0 0.35rem; }
-    .past-desc { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.6; }
-
-    /* ════════════════════════════════════════
-       GALLERY
-    ════════════════════════════════════════ */
-    #gallery { background: var(--paper); }
-
-    .gallery-filters { display: flex; gap: .5rem; margin: 2rem 0 0; flex-wrap: wrap; }
-    .filter-btn {
-      border: 1px solid var(--rule); background: transparent; color: var(--ink-soft);
-      padding: .4rem 1.1rem; border-radius: 999px; cursor: pointer; font-size: .8rem;
-      font-family: var(--ff-sans); transition: background .2s, color .2s, border-color .2s;
-    }
-    .filter-btn.active, .filter-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    .gallery-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1rem; margin-top: 1.5rem;
-    }
-    .gallery-item { margin: 0; overflow: hidden; border-radius: var(--r-lg); position: relative; background: var(--rule); }
-    .gallery-item img { width: 100%; height: 260px; object-fit: cover; display: block; transition: transform .35s ease; }
-    .gallery-item:hover img { transform: scale(1.06); }
-    .gallery-item figcaption {
-      position: absolute; bottom: 0; left: 0; right: 0; padding: .7rem .9rem;
-      background: linear-gradient(transparent, rgba(0,0,0,.75)); color: #fff; font-size: .78rem;
-    }
-
-    /* ════════════════════════════════════════
-       INSIGHTS / BLOG
-    ════════════════════════════════════════ */
-    #insights { background: var(--paper-2); }
-
-    .insights-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem; margin-top: 3rem;
-    }
-
-    .insight-card {
-      background: var(--paper-2); border: 1px solid var(--rule);
-      border-radius: var(--r-lg); overflow: hidden;
-      display: flex; flex-direction: column;
-      transition: box-shadow .25s, transform .25s;
-    }
-    .insight-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-
-    .insight-img {
-      width: 100%; height: 180px; object-fit: cover;
-      background: var(--rule);
-    }
-
-    .insight-body { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
-    .insight-cat  { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
-    .insight-title { font-size: 0.97rem; font-weight: 600; color: var(--ink); line-height: 1.45; }
-    .insight-desc  { font-size: 0.83rem; color: var(--ink-soft); line-height: 1.65; flex: 1; }
-    .insight-link  { font-size: 0.8rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 0.3rem; margin-top: 0.5rem; }
-
-    /* ════════════════════════════════════════
-       CONTACT
-    ════════════════════════════════════════ */
-    #contact { background: var(--ink); padding: 5rem 0; }
-
-    .contact-inner {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 5rem; align-items: start;
-    }
-
-    #contact .eyebrow { color: #93c5fd; }
-    #contact .section-title { color: #fff; }
-    #contact .section-subtitle { color: rgba(255,255,255,.5); }
-
-    .phd-banner {
-      margin-top: 1.75rem; padding: 1.1rem 1.35rem;
-      background: rgba(96,165,250,.1); border: 1px solid rgba(96,165,250,.25);
-      border-radius: var(--r-md); font-size: 0.88rem; color: #dbeafe; line-height: 1.6;
-    }
-
-    .contact-details { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
-
-    .contact-item {
-      display: flex; align-items: center; gap: 1rem;
-      padding: 1rem 1.25rem;
-      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
-      border-radius: var(--r-md);
-    }
-    .contact-item-icon {
-      width: 36px; height: 36px; border-radius: var(--r-sm);
-      background: rgba(96,165,250,.12); display: flex; align-items: center; justify-content: center;
-      font-size: 1rem; color: #60a5fa; flex-shrink: 0;
-    }
-    .contact-item-text small { display: block; font-size: 0.7rem; color: rgba(255,255,255,.35); letter-spacing: 0.06em; text-transform: uppercase; }
-    .contact-item-text span  { font-size: 0.9rem; color: rgba(255,255,255,.75); font-weight: 400; }
-
-  
-    /* ════════════════════════════════════════
-       FOOTER
-    ════════════════════════════════════════ */
-    #footer {
-      background: #070a10; padding: 2.5rem 0;
-      border-top: 1px solid rgba(255,255,255,.06);
-    }
-
-    .footer-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 1rem;
-    }
-
-    .footer-brand { font-family: var(--ff-serif); font-style: italic; color: rgba(255,255,255,.4); font-size: 0.95rem; }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { font-size: 0.8rem; color: rgba(255,255,255,.3); transition: color .2s; }
-    .footer-links a:hover { color: rgba(255,255,255,.7); }
-    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,.2); }
-
-    /* ════════════════════════════════════════
-       RESPONSIVE
-    ════════════════════════════════════════ */
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-image-wrap { max-width: 340px; margin: 0 auto; }
-      .hero-ieee { right: 0; }
-      .about-grid { grid-template-columns: 1fr; }
-      .about-long { grid-template-columns: 1fr; gap: 2rem; }
-      .research-grid { grid-template-columns: 1fr; }
-      .work-grid { grid-template-columns: 1fr; }
-      .awards-grid { grid-template-columns: 1fr 1fr; }
-      .past-grid { grid-template-columns: 1fr 1fr; }
-      .insights-grid { grid-template-columns: 1fr; }
-      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
-      .nav-links { display: none; }
-      .nav-mobile-btn { display: block; }
-    }
-
-    @media (max-width: 600px) {
-      .hero-stats { gap: 1.25rem; }
-      .awards-grid { grid-template-columns: 1fr; }
-      .past-grid { grid-template-columns: 1fr; }
-      .erasmus-banner { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; text-align: center; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap { width: 100%; max-width: 1248px; margin: 0 auto; padding: 0 32px; }
+    .link {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: rgba(191, 51, 32, .5);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      transition: color var(--ease), text-decoration-color var(--ease);
+    }
+    .link:hover { color: var(--accent); text-decoration-color: currentColor; }
+    .meta { font-size: 14px; line-height: 20px; color: var(--text-3); }
+    .num { font: 400 14px/20px var(--mono); color: var(--text-3); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 44px; padding: 0 20px;
+      font: 500 15px/20px var(--sans);
+      color: var(--text); background: var(--raised);
+      border: 0; border-radius: 8px; cursor: pointer;
+      transition: background-color var(--ease), color var(--ease), transform var(--ease);
+    }
+    .btn:hover { background: #dbe0e0; }
+    .btn:active { transform: scale(.98); }
+    .btn-main { color: #fff; background: var(--text); }
+    .btn-main:hover { background: #2e3536; }
+    .btn-small { height: 36px; padding: 0 16px; font-size: 14px; }
+
+    /* Navigation */
+    .nav { position: sticky; top: 0; z-index: 10; background: var(--page); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; gap: 32px; min-height: 64px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 500; margin-right: auto; }
+    .mark { flex: none; width: 24px; height: 24px; fill: currentColor; shape-rendering: crispEdges; }
+    .nav-links { display: flex; gap: 24px; font-size: 15px; color: var(--text-2); }
+    .nav-links a { transition: color var(--ease); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-toggle { display: none; }
+
+    /* Hero */
+    .hero .wrap {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 64px; align-items: center;
+      min-height: min(100vh - 65px, 880px); padding-block: 48px;
+    }
+    h1 { font-size: 56px; line-height: 60px; letter-spacing: -.02em; }
+    .hero-text p { max-width: 34rem; margin-top: 24px; font-size: 18px; line-height: 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+    /* Camera view */
+    .view { overflow: hidden; color: var(--screen-text); background: var(--screen); border-radius: 16px; }
+    .view-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--screen-line); }
+    .view-bar p { font-size: 14px; line-height: 20px; color: var(--screen-text-2); }
+    .view .btn { color: var(--screen); background: var(--screen-text); }
+    .view .btn:hover { background: #fff; }
+    .view :focus-visible { outline-color: var(--track); }
+    .frame { width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+    .frame text { font: 400 13px var(--mono); fill: var(--track); }
+    .cols path { fill: none; stroke: #7f898c; stroke-width: 5; }
+    .rest path { stroke: rgba(237, 241, 241, .28); stroke-dasharray: 3 5; }
+    .slab { fill: #b9c1c3; }
+    .card { fill: #fff; }
+    .found { fill: none; stroke: var(--track); stroke-width: 2; }
+    .corner { fill: var(--track); }
+    .grab { fill: transparent; cursor: ew-resize; touch-action: pan-y; }
+    .ground { fill: #3a4244; }
+    .trace { border-top: 1px solid var(--screen-line); padding: 16px 20px; }
+    .trace-head { display: flex; justify-content: space-between; font-size: 14px; line-height: 20px; color: var(--screen-text-2); }
+    .trace-head output { font: 400 14px/20px var(--mono); color: var(--track); white-space: pre; }
+    .trace svg { width: 100%; height: 96px; margin-top: 8px; }
+    .trace path { fill: none; vector-effect: non-scaling-stroke; }
+    .trace .zero { stroke: rgba(237, 241, 241, .18); }
+    .trace .low { stroke: #657073; stroke-width: 1.25; }
+    .trace .top { stroke: var(--track); stroke-width: 2; }
+
+    /* Sections */
+    .section { padding: 96px 0; border-top: 1px solid var(--line); }
+    .rail { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 48px; }
+    h2 { display: flex; align-items: center; gap: 12px; align-self: start; font-size: 20px; line-height: 28px; }
+    h2 .mark { width: 24px; height: 24px; }
+    h3 { font-size: 17px; line-height: 24px; }
+
+    .about { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: start; }
+    .about-text p + p { margin-top: 16px; }
+    .about-text p:first-child { font-size: 20px; line-height: 32px; color: var(--text); }
+    .about img { width: 100%; height: auto; border-radius: 12px; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 64px; }
+    .facts h3 { margin-bottom: 8px; }
+    .facts p { font-size: 15px; line-height: 24px; }
+
+    .rows > li { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 4px 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+    .rows > li:first-child { border-top: 0; padding-top: 0; }
+    .rows .num { padding-top: 2px; }
+    .rows p { font-size: 15px; line-height: 24px; margin-top: 4px; }
+    .rows b { font-weight: 500; color: var(--text); }
+    .sub { margin: 64px 0 24px; font-size: 20px; line-height: 28px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .pair p { margin-top: 8px; font-size: 15px; line-height: 24px; }
+    .after { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 40px; }
+
+    /* Projects */
+    .work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px 32px; margin-top: 40px; }
+    .work article { grid-column: span 5; }
+    .work .wide { grid-column: span 7; }
+    .shot { width: 100%; height: 368px; object-fit: cover; border-radius: 12px; background: var(--card); }
+    .shot-fit { object-fit: contain; padding: 16px; }
+    .shot-short { height: 264px; object-position: left center; }
+    .work .meta { margin-top: 16px; }
+    .work .shot + .meta { margin-top: 12px; }
+    .work h3 { margin-top: 20px; font-size: 20px; line-height: 28px; }
+    .work h3:first-child { margin-top: 0; }
+    .work p:not(.meta) { margin: 8px 0 12px; font-size: 15px; line-height: 24px; max-width: 38rem; }
+
+    /* Gallery */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filters .btn[aria-pressed="true"] { color: #fff; background: var(--text); }
+    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 24px; }
+    .photos img { width: 100%; height: 280px; object-fit: cover; border-radius: 12px; }
+    .photos figcaption { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--text-3); }
+    [hidden] { display: none !important; }
+
+    /* Writing */
+    .posts li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: center; }
+    .posts li + li { margin-top: 32px; }
+    .posts img { width: 200px; height: 136px; object-fit: contain; padding: 8px; background: var(--card); border-radius: 12px; }
+    .posts p { margin-top: 4px; font-size: 15px; line-height: 24px; }
+    .posts + p { margin-top: 40px; }
+
+    /* Contact */
+    .contact-lead { max-width: 44rem; font-size: 28px; line-height: 40px; color: var(--text); }
+    .contact-lead + .actions { margin-top: 24px; }
+    .contact { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; margin-top: 48px; }
+    .contact div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 24px; }
+    .contact dt { color: var(--text-3); }
+    .contact dd { overflow-wrap: anywhere; }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; line-height: 20px; color: var(--text-3); }
+    footer nav { display: flex; flex-wrap: wrap; gap: 24px; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 1100px) {
+      h1 { font-size: 44px; line-height: 48px; }
+      .hero .wrap { gap: 40px; }
+      .rail { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    }
+    @media (max-width: 860px) {
+      .nav-toggle { display: inline-flex; }
+      .nav .wrap { flex-wrap: wrap; gap: 0 12px; }
+      .nav-links { display: none; order: 9; flex-basis: 100%; flex-direction: column; gap: 0; padding: 8px 0 16px; font-size: 16px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 8px 0; line-height: 28px; }
+      .hero .wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .about, .pair, .contact { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .contact { gap: 0; }
+      .facts { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 40px; }
+      .work { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+      .work article, .work .wide { grid-column: auto; }
+      .section { padding: 64px 0; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 20px; }
+      h1 { font-size: 36px; line-height: 40px; }
+      .frame text { font-size: 20px; }
+      .rows > li { grid-template-columns: minmax(0, 1fr); }
+      .shot { height: 240px; }
+      .shot-short { height: 144px; }
+      .photos, .posts li { grid-template-columns: minmax(0, 1fr); }
+      .posts li { gap: 12px; }
+      .contact-lead { font-size: 22px; line-height: 32px; }
+      .contact div { grid-template-columns: 80px minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
- <!-- Favicon -->
-  <link rel="shortcut icon" href="images/favicon.png">
-
 </head>
 <body>
 
-
-<!-- ════ NAV ════ -->
-<nav id="nav">
-  <div class="nav-inner">
-    <span class="nav-brand">Sushant Chalise</span>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#awards">Awards</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#insights">Insights</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="CV_Sushant.pdf" target="_blank" class="nav-cta">Download CV ↗</a>
-    <button class="nav-mobile-btn" onclick="toggleMobileNav()">☰</button>
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 6 6" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h6v6h-6zM1 1h2v1h-2zM4 1h1v1h-1zM1 2h1v1h-1zM1 3h2v1h-2zM2 4h1v1h-1z"/></svg>Sushant Chalise</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#work">Work</a>
+      <a href="#awards">Awards</a>
+      <a href="#gallery" data-gallery hidden>Gallery</a>
+      <a href="#insights">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-small" href="CV_Sushant.pdf" target="_blank" rel="noopener">CV</a>
+    <button class="btn btn-small nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
   </div>
-  <!-- mobile dropdown -->
-  <div id="mobile-nav" style="display:none; padding: 0.5rem 1.5rem 1rem; border-top: 1px solid var(--rule);">
-    <a href="#about" style="display:block;padding:.5rem 0;font-size:.9rem;color:var(--ink-soft);" onclick="toggleMobileNav()">About</a>
-    <a href="#research" style="display:block;padding:.5rem 0;font-size:.9rem;color:var(--ink-soft);" onclick="toggleMobileNav()">Research</a>
-    <a href="#work" style="display:block;padding:.5rem 0;font-size:.9rem;color:var(--ink-soft);" onclick="toggleMobileNav()">Work</a>
-    <a href="#awards" style="display:block;padding:.5rem 0;font-size:.9rem;color:var(--ink-soft);" onclick="toggleMobileNav()">Awards</a>
-    <a href="#gallery" style="display:block;padding:.5rem 0;font-size:.9rem;color:var(--ink-soft);" onclick="toggleMobileNav()">Gallery</a>
-    <a href="#insights" style="display:block;padding:.5rem 0;font-size:.9rem;color:var(--ink-soft);" onclick="toggleMobileNav()">Insights</a>
-    <a href="#contact" style="display:block;padding:.5rem 0;font-size:.9rem;color:var(--ink-soft);" onclick="toggleMobileNav()">Contact</a>
-  </div>
-</nav>
+</header>
 
-<!-- ════ HERO ════ -->
-<section id="hero">
-  <div class="container-w">
-    <div class="hero-grid">
+<main>
 
-      <!-- TEXT COLUMN -->
-      <div>
-        <div class="hero-kicker reveal">Researcher &middot; Engineer &middot; Educator</div>
-
-        <h1 class="hero-name reveal reveal-d1">
-          Sushant<br><em>Chalise</em>
-        </h1>
-
-        <p class="hero-role reveal reveal-d2">
-          <span>Instructor &amp; System Administrator</span> at Pulchowk Campus, IOE · Tribhuvan University
-        </p>
-
-        <p class="hero-bio reveal reveal-d2">
-          Computer Engineering and Data Science researcher working at the intersection of AI, computer vision, and structural health monitoring. Holds two Master's degrees from Tribhuvan University and completed an Erasmus+ research mobility at the University of Sannio, Italy. Currently instructs Samsung Innovation Campus courses at Pulchowk Campus, IOE, and contributes to SOI Asia's DHASH project on digital cultural heritage, collaborating with researchers across Japan, Thailand, Malaysia, and the Philippines.
-        </p>
-
-        <div class="hero-stats reveal reveal-d2">
-          <div>
-            <div class="stat-num">7</div>
-            <div class="stat-label">Peer-reviewed<br>publications</div>
-          </div>
-          <div>
-            <div class="stat-num">7+</div>
-            <div class="stat-label">Years in<br>academia</div>
-          </div>
-          <div>
-            <div class="stat-num">2</div>
-            <div class="stat-label">Master's<br>degrees</div>
-          </div>
-          <div>
-            <div class="stat-num">5+</div>
-            <div class="stat-label">National &amp;<br>global awards</div>
-          </div>
-        </div>
-
-        <div class="hero-actions reveal reveal-d3">
-          <a href="#research" class="btn-primary">View Research ↓</a>
-          <a href="CV_Sushant.pdf" target="_blank" class="btn-outline">Download CV ↗</a>
-        </div>
-
-        <div class="hero-social reveal reveal-d3">
-          <a href="https://www.facebook.com/sushantwith.direction/" class="soc-btn" title="Facebook"><i class="ion-social-facebook"></i></a>
-          <a href="https://www.instagram.com/sushantchalise/" class="soc-btn" title="Instagram"><i class="ion-social-instagram"></i></a>
-          <a href="https://scholar.google.com/citations?user=6ObsaHgAAAAJ&hl=en" target="_blank" class="soc-btn" title="Google Scholar">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/sushant-chalise/" target="_blank" class="soc-btn" title="LinkedIn"><i class="ion-social-linkedin"></i></a>
-          <a href="https://orcid.org/0009-0002-0922-6586" target="_blank" class="soc-btn" title="ORCID">
-            <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M128,0C57.3,0,0,57.3,0,128s57.3,128,128,128,128-57.3,128-128S198.7,0,128,0Z"/></svg>
-          </a>
-        </div>
+<!-- Hero: the camera view is a small simulation, see the script at the end -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>I measure how structures move, using a camera and printed markers</h1>
+      <p>I'm Sushant Chalise, an instructor and system administrator at Pulchowk Campus, Tribhuvan University, in Nepal. I'm looking for a PhD position in computer vision and structural health monitoring.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#research">Read the papers</a>
+        <a class="btn" href="#contact">Get in touch</a>
       </div>
+    </div>
 
-      <!-- IMAGE COLUMN -->
-      <div class="hero-image-wrap reveal reveal-d1">
-        <div class="hero-ieee">IEEE Young<br>Professionals<br>Chair</div>
-        <img src="images/me.jpg" alt="Sushant Chalise" class="hero-photo">
-        <div class="hero-badge">
-          <div class="hero-badge-icon">🇮🇹</div>
-          <div class="hero-badge-text">
-            <strong>Erasmus+ Researcher</strong>
-            <span>University of Sannio, Italy · Jan-Apr 2026</span>
-          </div>
-        </div>
+    <div class="view">
+      <div class="view-bar">
+        <p>Simulated frame, drag a floor</p>
+        <button class="btn btn-small" type="button" id="push">Push</button>
       </div>
-
+      <svg class="frame" id="frame" viewBox="0 0 560 412" role="img" aria-label="A three-storey model frame with a square tracking marker on each floor, each one outlined where the camera finds it">
+        <g class="rest"><path d="M280 48v88"/><path d="M280 146v88"/><path d="M280 244v88"/></g>
+        <rect class="ground" x="112" y="386" width="336" height="10" rx="2"/>
+        <g class="cols" id="cols"><path d="M162 386C162 337.0 162 337.0 162 288"/><path d="M398 386C398 337.0 398 337.0 398 288"/><path d="M162 288C162 239.0 162 239.0 162 190"/><path d="M398 288C398 239.0 398 239.0 398 190"/><path d="M162 190C162 141.0 162 141.0 162 92"/><path d="M398 190C398 141.0 398 141.0 398 92"/></g>
+        <g>
+            <g class="floor" data-floor="3">
+              <rect class="slab" x="146" y="85" width="268" height="14" rx="2"/>
+              <rect class="card" x="246" y="58" width="68" height="68" rx="2"/>
+              <svg x="256" y="68" width="48" height="48" viewBox="0 0 6 6" shape-rendering="crispEdges"><path fill="#111" d="M0 0h6v6h-6z"/><path fill="#fff" d="M1 1h1v1h-1zM4 1h1v1h-1zM1 2h2v1h-2zM4 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1z"/></svg>
+              <rect class="found" x="256" y="68" width="48" height="48"/>
+              <path class="corner" d="M253 65h6v6h-6zM301 65h6v6h-6zM253 113h6v6h-6zM301 113h6v6h-6z"/>
+              <text x="326" y="76">id 3</text>
+              <rect class="grab" x="146" y="56" width="268" height="72"/>
+            </g>
+            <g class="floor" data-floor="2">
+              <rect class="slab" x="146" y="183" width="268" height="14" rx="2"/>
+              <rect class="card" x="246" y="156" width="68" height="68" rx="2"/>
+              <svg x="256" y="166" width="48" height="48" viewBox="0 0 6 6" shape-rendering="crispEdges"><path fill="#111" d="M0 0h6v6h-6z"/><path fill="#fff" d="M2 1h1v1h-1zM4 1h1v1h-1zM2 2h2v1h-2zM3 3h1v1h-1zM1 4h2v1h-2z"/></svg>
+              <rect class="found" x="256" y="166" width="48" height="48"/>
+              <path class="corner" d="M253 163h6v6h-6zM301 163h6v6h-6zM253 211h6v6h-6zM301 211h6v6h-6z"/>
+              <text x="326" y="174">id 2</text>
+              <rect class="grab" x="146" y="154" width="268" height="72"/>
+            </g>
+            <g class="floor" data-floor="1">
+              <rect class="slab" x="146" y="281" width="268" height="14" rx="2"/>
+              <rect class="card" x="246" y="254" width="68" height="68" rx="2"/>
+              <svg x="256" y="264" width="48" height="48" viewBox="0 0 6 6" shape-rendering="crispEdges"><path fill="#111" d="M0 0h6v6h-6z"/><path fill="#fff" d="M1 1h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM2 3h3v1h-3zM2 4h1v1h-1z"/></svg>
+              <rect class="found" x="256" y="264" width="48" height="48"/>
+              <path class="corner" d="M253 261h6v6h-6zM301 261h6v6h-6zM253 309h6v6h-6zM301 309h6v6h-6z"/>
+              <text x="326" y="272">id 1</text>
+              <rect class="grab" x="146" y="252" width="268" height="72"/>
+            </g>
+        </g>
+      </svg>
+      <div class="trace">
+        <div class="trace-head"><span>Sideways movement of the top marker</span><output id="reading"> 0.0 mm</output></div>
+        <svg viewBox="0 0 480 96" preserveAspectRatio="none" aria-hidden="true">
+          <path class="zero" d="M0 48H480"/>
+          <path class="low" data-trace="1"/><path class="low" data-trace="2"/><path class="top" data-trace="3" d="M0 48H480"/>
+        </svg>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- ════ ABOUT ════ -->
-<section id="about" class="section-pad">
-  <div class="container-w">
-
-    <div class="reveal">
-      <span class="eyebrow">About</span>
-      <h2 class="section-title">Background &amp; Expertise</h2>
-    </div>
-
-    <div class="about-grid reveal reveal-d1" style="margin-top:2.5rem;">
-      <div class="about-cell">
-        <div class="about-cell-icon">🎓</div>
-        <h3>2 Master's Degrees, Completed</h3>
-        <p>B.E. in Electronics &amp; Communication (IoE, TU) · M.Sc. Climate Change &amp; Sustainable Dev. (GPA 3.3/4) · M.Sc. Computer Engineering — Data Science &amp; Analytics (GPA 3.5/4), thesis: Marker-Based Vision System for Pose Estimation and Tracking of Civil Structures</p>
+<section class="section" id="about">
+  <div class="wrap rail">
+    <h2><svg class="mark" viewBox="0 0 6 6" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h6v6h-6zM1 1h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM2 3h3v1h-3zM2 4h1v1h-1z"/></svg>About</h2>
+    <div>
+      <div class="about">
+        <div class="about-text">
+          <p>My M.Sc. thesis was a low-cost vision system that tracks the position and movement of civil structures from printed markers. I did part of the work in the Civil Structures Laboratory at the University of Sannio, Italy, on an Erasmus+ mobility from January to April 2026.</p>
+          <p>I also contribute to DHASH, SOI Asia's project on digital cultural heritage and open science. I have presented it in Yokohama, Japan, and at the Asian Institute of Technology in Thailand.</p>
+          <p>At Pulchowk Campus I teach the Samsung Innovation Campus courses in programming, data science and big data. I have looked after systems and ICT infrastructure there since 2019.</p>
+          <p>My first M.Sc. was in climate change and sustainable development. An earlier Erasmus+ grant took me to Italy for that thesis, on estimating solar radiation with hybrid AI models. I co-founded Green Coins, a climate-tech social enterprise that worked with the UNDP Accelerator Lab, and I chair IEEE Young Professionals.</p>
+        </div>
+        <img src="images/home/portrait.webp" width="960" height="1280" alt="Sushant Chalise standing in front of a hillside gate with Nepali signs">
       </div>
-      <div class="about-cell">
-        <div class="about-cell-icon">🔬</div>
-        <h3>Research Interests</h3>
-        <p>AI &amp; Machine Learning · Computer Vision &amp; Vision-Based Sensing · Structural Health Monitoring · Sensor-Based Infrastructure Assessment · Digital Twins · 3D Reconstruction &amp; Digital Heritage · Sustainable Infrastructure</p>
-      </div>
-      <div class="about-cell">
-        <div class="about-cell-icon">🏛️</div>
-        <h3>Institutional Roles</h3>
-        <p>System Administrator, Pulchowk Campus (2019–present) · Instructor, Samsung Innovation Campus (2023–present) · Research Contributor, SOI Asia / DHASH (2023–present)</p>
-      </div>
-    </div>
 
-    <div class="about-long reveal" style="margin-top:4rem;">
-      <div>
-        <p>Er. Sushant Chalise is an engineer, researcher, and educator based at the <strong>Institute of Engineering, Tribhuvan University</strong> — Nepal's premier technical institution. His current research sits at the intersection of computer vision, structural health monitoring, and AI: his M.Sc. thesis developed a low-cost, marker-based computer-vision system for pose estimation and dynamic-response tracking of civil structures, carried out in part during an <strong>Erasmus+ research mobility</strong> in the Civil Structures Laboratory at the University of Sannio, Italy.</p>
-
-        <p>Alongside this, he is a <strong>Research Contributor to SOI Asia's DHASH project</strong> on digital cultural heritage and open science, collaborating with institutions across the Asia-Pacific and presenting DHASH work in Yokohama, Japan and at the Asian Institute of Technology, Thailand. He also instructs <strong>Samsung Innovation Campus</strong> courses in programming, data science, and big data analytics at Pulchowk Campus, where he has served in system administration and ICT infrastructure roles since 2019.</p>
-
-        <p>His research path began with an M.Sc. in Climate Change and Sustainable Development, for which he received an earlier Erasmus+ mobility grant to conduct thesis research in Italy on solar radiation estimation using hybrid AI models. He also co-founded <strong>Green Coins Pvt. Ltd.</strong>, a climate-tech social enterprise developed with the UNDP Accelerator Lab, and serves as IEEE Young Professionals Chair.</p>
-
-        <div class="skills-list" style="margin-top:1.5rem;">
-          <span class="skill-chip">Python</span>
-          <span class="skill-chip">OpenCV</span>
-          <span class="skill-chip">DeepTag / Marker Tracking</span>
-          <span class="skill-chip">Deep Learning</span>
-          <span class="skill-chip">Transfer Learning</span>
-          <span class="skill-chip">Signal Processing</span>
-          <span class="skill-chip">Gaussian Splatting</span>
-          <span class="skill-chip">3D Computer Vision</span>
-          <span class="skill-chip">NumPy / Pandas / SciPy</span>
-          <span class="skill-chip">Data Visualisation</span>
-          <span class="skill-chip">Linux / Server Administration</span>
-          <span class="skill-chip">CCNA</span>
+      <div class="facts">
+        <div>
+          <h3>Research interests</h3>
+          <p>Computer vision and vision-based sensing, structural health monitoring, infrastructure assessment with sensors, digital twins, 3D reconstruction, digital heritage, sustainable infrastructure</p>
+        </div>
+        <div>
+          <h3>Tools and methods</h3>
+          <p>Python, OpenCV, NumPy, Pandas, SciPy, DeepTag and marker tracking, deep learning, transfer learning, signal processing, Gaussian splatting, data visualisation, Linux and server administration</p>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <p>Neural Networks and Deep Learning, Data Scientist's Toolbox, R Programming, IT Infrastructure, Computer Networking</p>
         </div>
       </div>
 
-      <!-- Timeline -->
-      <div>
-        <p style="font-size:0.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:1.5rem;">Experience Timeline</p>
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-year">2024–2026</div>
-            <div class="tl-line-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-body">
-              <div class="tl-role">M.Sc. Computer Engineering (Data Science)</div>
-              <div class="tl-org">Pulchowk Campus, IOE, TU — completed, GPA 3.5/4.0</div>
-              <div class="tl-desc">Thesis: Marker-Based Vision System for Pose Estimation and Tracking of Civil Structures</div>
-            </div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-year">Jan-Apr, 2026</div>
-            <div class="tl-line-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-body">
-              <div class="tl-role">Erasmus+ Researcher</div>
-              <div class="tl-org">University of Sannio, Italy</div>
-              <div class="tl-desc">Vision-based structural dynamic testing, Civil Structures Laboratory</div>
-            </div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-year">2023–Now</div>
-            <div class="tl-line-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-body">
-              <div class="tl-role">Instructor</div>
-              <div class="tl-org">Institute of Engineering, TU</div>
-              <div class="tl-desc">Samsung Innovation Campus — Coding, Data Science, Big Data Analytics</div>
-            </div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-year">2023–Now</div>
-            <div class="tl-line-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-body">
-              <div class="tl-role">Research Contributor</div>
-              <div class="tl-org">SOI Asia / DHASH</div>
-              <div class="tl-desc">Digital cultural heritage, open science, Asia-Pacific collaboration</div>
-            </div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-year">2019–Now</div>
-            <div class="tl-line-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-body">
-              <div class="tl-role">System Administrator</div>
-              <div class="tl-org">Pulchowk Campus, IOE, TU</div>
-              <div class="tl-desc">ICT infrastructure, network &amp; web services, software development</div>
-            </div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-year">2019–2021</div>
-            <div class="tl-line-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-body">
-              <div class="tl-role">M.Sc. Climate Change &amp; Sustainable Dev.</div>
-              <div class="tl-org">Pulchowk Campus, IOE · <span style="color:var(--accent)">+ Erasmus+ Italy</span></div>
-              <div class="tl-desc">GPA 3.3/4 · Thesis: Solar Radiation using ANN Hybrid Models</div>
-            </div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-year">2018–2020</div>
-            <div class="tl-line-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-body">
-              <div class="tl-role">Co-Founder &amp; CTO</div>
-              <div class="tl-org">Green Coins Pvt. Ltd.</div>
-              <div class="tl-desc">Climate-tech startup · UNDP Accelerator Lab · Climate Launchpad 1st Runner-Up</div>
-            </div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-year">2014–2017</div>
-            <div class="tl-line-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
-            <div class="tl-body">
-              <div class="tl-role">B.E. Electronics &amp; Communication Eng.</div>
-              <div class="tl-org">Kantipur Engineering College, IOE, TU</div>
-              <div class="tl-desc">Final Project: Smart City using IoT · CCNA certified</div>
-            </div>
-          </div>
+      <h3 class="sub">Education and work</h3>
+      <ul class="rows">
+        <li><span class="num">2026</span><div><h3>Erasmus+ researcher, University of Sannio, Italy</h3><p>Vision-based structural dynamic testing in the Civil Structures Laboratory, January to April</p></div></li>
+        <li><span class="num">2024–2026</span><div><h3>M.Sc. Computer Engineering, Data Science and Analytics</h3><p>Pulchowk Campus, IOE, GPA 3.6/4. Thesis: Marker-Based Vision System for Pose Estimation and Tracking of Civil Structures</p></div></li>
+        <li><span class="num">2023–now</span><div><h3>Instructor, Institute of Engineering</h3><p>Samsung Innovation Campus courses in coding, data science and big data analytics</p></div></li>
+        <li><span class="num">2023–now</span><div><h3>Research contributor, SOI Asia and DHASH</h3><p>Digital cultural heritage and open science with partners across the Asia-Pacific</p></div></li>
+        <li><span class="num">2019–now</span><div><h3>System administrator, Pulchowk Campus</h3><p>ICT infrastructure, network and web services, software development</p></div></li>
+        <li><span class="num">2019–2021</span><div><h3>M.Sc. Climate Change and Sustainable Development</h3><p>Pulchowk Campus, IOE, with an Erasmus+ stay in Italy, GPA 3.3/4. Thesis on solar radiation using hybrid neural network models</p></div></li>
+        <li><span class="num">2018–2020</span><div><h3>Co-founder and CTO, Green Coins</h3><p>Climate-tech startup with the UNDP Accelerator Lab</p></div></li>
+        <li><span class="num">2014–2017</span><div><h3>B.E. Electronics and Communication Engineering</h3><p>Kantipur Engineering College, IOE. Final project on a smart city using IoT</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="research">
+  <div class="wrap rail">
+    <h2><svg class="mark" viewBox="0 0 6 6" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h6v6h-6zM2 1h1v1h-1zM4 1h1v1h-1zM2 2h2v1h-2zM3 3h1v1h-1zM1 4h2v1h-2z"/></svg>Research</h2>
+    <div>
+      <!-- To add a paper, copy one <li> block -->
+      <ul class="rows">
+        <li>
+          <span class="num">2026</span>
+          <div><h3>Preliminary Assessment of a Low-Cost DeepTag-Based Vision System for Structural Dynamic Testing</h3>
+          <p><b>Chalise S.</b>, Joshi B., Balestrieri E., Monaco M., Picariello F., Neyestani A., D'Arco M.</p>
+          <p class="meta">IEEE MetroLivEnv 2026</p></div>
+          <a class="link meta" href="https://ieeexplore.ieee.org/abstract/document/11659861" target="_blank" rel="noopener" aria-label="Read the DeepTag vision system paper">Read paper</a>
+        </li>
+        <li>
+          <span class="num">2026</span>
+          <div><h3>A Transfer Learning-Based Approach for Automatic Monument Detection</h3>
+          <p>Giri S., Purbey J., Adhikari S., Pokharel P., Dawadi B.R., Pati B.M., Ito A., <b>Chalise S.</b>, Satyal S.</p>
+          <p class="meta">IAES International Journal of Artificial Intelligence, 15(4), 3326–3341</p></div>
+          <a class="link meta" href="https://doi.org/10.11591/ijai.v15.i4.pp3326-3341" target="_blank" rel="noopener" aria-label="Read the transfer learning monument detection paper">Read paper</a>
+        </li>
+        <li>
+          <span class="num">2026</span>
+          <div><h3>What Sysmon Configurations Record on Windows: A Measured Comparison of One Small and Two Community Rulesets</h3>
+          <p>Gautam G., Sthapit B., <b>Chalise S.</b>, Yadav R.K., Kansakar A.</p>
+          <p class="meta">Nepal Journal of Multidisciplinary Research, 9(4), 72–90</p></div>
+          <a class="link meta" href="https://www.nepjol.info/index.php/njmr/article/view/100923" target="_blank" rel="noopener" aria-label="Read the Sysmon configurations paper">Read paper</a>
+        </li>
+        <li>
+          <span class="num">2026</span>
+          <div><h3>ICT Infrastructure Analysis and E-Readiness for Smart City Development in Nepal</h3>
+          <p>Gautam G., Sthapit B., Dhakal P., <b>Chalise S.</b></p>
+          <p class="meta">NPRC Journal of Multidisciplinary Research, 3(9), 123–137</p></div>
+          <a class="link meta" href="https://pdfs.semanticscholar.org/01fb/d03f85000c921c0275865f9d2ad399f8d639.pdf" target="_blank" rel="noopener" aria-label="Read the smart city readiness paper">Read paper</a>
+        </li>
+        <li>
+          <span class="num">2025</span>
+          <div><h3>Efficient 3D Scene Reconstruction from Multi-View RGB Images Using Optimized Gaussian Splatting</h3>
+          <p>Aryal A., Giri S., Panday S.P., Sharma S., Dawadi B., <b>Chalise S.</b></p>
+          <p class="meta">IEEE Access</p></div>
+          <a class="link meta" href="https://ieeexplore.ieee.org/document/11314521" target="_blank" rel="noopener" aria-label="Read the Gaussian splatting paper">Read paper</a>
+        </li>
+        <li>
+          <span class="num">2025</span>
+          <div><h3>Automatic Monument Detection: Leveraging Deep Learning for Cultural Heritage Applications</h3>
+          <p>Giri S., Purbey J., Adhikari S., Ito A., Dawadi B., <b>Chalise S.</b>, Satyal S.</p>
+          <p class="meta">CANDAR 2025</p></div>
+          <a class="link meta" href="https://ieeexplore.ieee.org/abstract/document/11318896" target="_blank" rel="noopener" aria-label="Read the CANDAR monument detection paper">Read paper</a>
+        </li>
+        <li>
+          <span class="num">2025</span>
+          <div><h3>An Optimized Graph Based Implementation for Efficient Journey Planning with Public Transport in Kathmandu Valley</h3>
+          <p>Parajuli M.P., Sharma M., <b>Chalise S.</b>, Giri S.</p>
+          <p class="meta">International Journal on Engineering Technology, 2(2), 296–305</p></div>
+          <a class="link meta" href="https://www.nepjol.info/index.php/injet/article/download/78657/60248/226223" target="_blank" rel="noopener" aria-label="Read the Kathmandu public transport paper">Read paper</a>
+        </li>
+        <li>
+          <span class="num">2021</span>
+          <div><h3>Prediction of Solar Radiation: A Case Study at Hill Station Kushma, Nepal using Artificial Neural Networks (ANNs)</h3>
+          <p><b>Chalise S.</b>, Bhattrai A., Neupane P., Chalise A., Bhattarai N., Poudyal K.N.</p>
+          <p class="meta">Proceedings of 10th IOE Graduate Conference, 10, 1065–1070</p></div>
+          <a class="link meta" href="https://conference.ioe.edu.np/ioegc10/papers/ioegc-10-135-10177.pdf" target="_blank" rel="noopener" aria-label="Read the solar radiation paper">Read paper</a>
+        </li>
+      </ul>
+      <p class="after">
+        <a class="link" href="https://scholar.google.com/citations?user=6ObsaHgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="link" href="https://orcid.org/0009-0002-0922-6586" target="_blank" rel="noopener">ORCID</a>
+      </p>
+
+      <h3 class="sub">Research groups I've worked with</h3>
+      <div class="pair">
+        <div>
+          <h3>University of Sannio, Italy</h3>
+          <p>In the Civil Structures Laboratory I built a low-cost, DeepTag-based vision system for structural dynamic testing, supervised jointly with collaborators including Prof. Monaco and Prof. Picariello. It became the core of my M.Sc. thesis and the IEEE MetroLivEnv 2026 paper.</p>
+        </div>
+        <div>
+          <h3>SOI Asia and DHASH</h3>
+          <p>I presented DHASH at a project showcase in Yokohama in 2025, at the Asian Institute of Technology, and to the E-Culture Working Group at APAN 62. I also joined Asian Internet Interconnection Initiatives (AI3) meetings in Malaysia and the Philippines, and the EBA Minamata fieldwork in Japan.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- ════ RESEARCH ════ -->
-<section id="research" class="section-pad">
-  <div class="container-w">
-    <div class="reveal">
-      <span class="eyebrow">Research &amp; Publications</span>
-      <h2 class="section-title" style="color:#fff;">Peer-Reviewed Work</h2>
-      <p class="section-subtitle">Research spanning computer vision, structural health monitoring, digital cultural heritage, and AI-driven infrastructure assessment — published in international journals and conferences.</p>
-    </div>
-
-    <div class="research-grid reveal reveal-d1">
-
-      <div class="pub-card">
-        <div class="pub-year">2026</div>
-        <div class="pub-title">Preliminary Assessment of a Low-Cost DeepTag-Based Vision System for Structural Dynamic Testing</div>
-        <div class="pub-authors"><strong style="color:#93c5fd;">Chalise S.</strong>, Joshi B., Balestrieri E., Monaco M., Picariello F., Neyestani A., D'Arco M.</div>
-        <div class="pub-venue">IEEE MetroLivEnv 2026</div>
-        <a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/11659861" target="_blank" title="Add publication link">Read paper ↗</a>
-      </div>
-
-      <div class="pub-card">
-        <div class="pub-year">2026</div>
-        <div class="pub-title">A Transfer Learning-Based Approach for Automatic Monument Detection</div>
-        <div class="pub-authors">Giri S., Purbey J., Adhikari S., Pokharel P., Dawadi B.R., Pati B.M., Ito A., <strong style="color:#93c5fd;">Chalise S.</strong>, Satyal S.</div>
-        <div class="pub-venue">IAES International Journal of Artificial Intelligence, 15(4), 3326–3341</div>
-        <a class="pub-link" href="http://doi.org/10.11591/ijai.v15.i4.pp3326-3341" target="_blank" title="Add publication link">Read paper ↗</a>
-      </div>
-
-      <div class="pub-card">
-        <div class="pub-year">2025</div>
-        <div class="pub-title">Efficient 3D Scene Reconstruction from Multi-View RGB Images Using Optimized Gaussian Splatting</div>
-        <div class="pub-authors">Aryal A., Giri S., Panday S.P., Sharma S., Dawadi B., <strong style="color:#93c5fd;">Chalise S.</strong></div>
-        <div class="pub-venue">IEEE Access</div>
-        <a class="pub-link" href="https://ieeexplore.ieee.org/document/11314521" target="_blank" title="Add publication link">Read paper ↗</a>
-      </div>
-
-      <div class="pub-card">
-        <div class="pub-year">2025</div>
-        <div class="pub-title">Automatic Monument Detection: Leveraging Deep Learning for Cultural Heritage Applications</div>
-        <div class="pub-authors">Giri S., Purbey J., Adhikari S., Ito A., Dawadi B., <strong style="color:#93c5fd;">Chalise S.</strong>, Satyal S.</div>
-        <div class="pub-venue">CANDAR 2025</div>
-        <a class="pub-link" href="https://ieeexplore.ieee.org/abstract/document/11318896" target="_blank" title="Add publication link">Read paper ↗</a>
-      </div>
-
-      <div class="pub-card">
-        <div class="pub-year">2025</div>
-        <div class="pub-title">An Optimized Graph Based Implementation for Efficient Journey Planning with Public Transport in Kathmandu Valley</div>
-        <div class="pub-authors">Parajuli M.P., Sharma M., <strong style="color:#93c5fd;">Chalise S.</strong>, Giri S.</div>
-        <div class="pub-venue">International Journal on Engineering Technology, 2(2), 296–305</div>
-        <a class="pub-link" href="https://www.nepjol.info/index.php/injet/article/download/78657/60248/226223" target="_blank">Read paper ↗</a>
-      </div>
-
-      <!-- <div class="pub-card">
-        <div class="pub-year">2023</div>
-        <div class="pub-title">ICT Infrastructure Analysis and E-Readiness for Smart City Development in Nepal</div>
-        <div class="pub-authors">Gautam G., Shrestha S., <strong style="color:#93c5fd;">Chalise S.</strong></div>
-        <div class="pub-venue">12th International Conference on Advanced Engineering and ICT-Convergence 2024</div>
-        <a class="pub-link" href="#" target="_blank" title="Add publication link">Conference paper ↗</a>
-      </div> -->
-
-      <div class="pub-card">
-        <div class="pub-year">2021</div>
-        <div class="pub-title">Prediction of Solar Radiation: A Case Study at Hill Station Kushma, Nepal using Artificial Neural Networks (ANNs)</div>
-        <div class="pub-authors"><strong style="color:#93c5fd;">Chalise S.</strong>, Bhattrai A., Neupane P., Chalise A., Bhattarai N., Poudyal K.N.</div>
-        <div class="pub-venue">Proceedings of 10th IOE Graduate Conference, Vol. 10, pp. 1065–1070</div>
-        <a class="pub-link" href="https://conference.ioe.edu.np/ioegc10/papers/ioegc-10-135-10177.pdf" target="_blank" title="Add publication link">Conference paper ↗</a>
-      </div>
-
-    </div>
-
-    <!-- Erasmus+ Sannio Banner -->
-    <div class="erasmus-banner reveal reveal-d2">
-      <div class="erasmus-flag">🇮🇹</div>
-      <div class="erasmus-body">
-        <h3>Erasmus+ Research Mobility — University of Sannio, Italy</h3>
-        <p>Conducted research in the <strong style="color:#93c5fd;">Civil Structures Laboratory</strong> at the University of Sannio (Jan-Apr 2026), developing a low-cost, DeepTag-based vision system for structural dynamic testing. This work, supervised jointly with collaborators including Prof. Monaco and Prof. Picariello, formed the core of the M.Sc. thesis and led to a peer-reviewed publication at IEEE MetroLivEnv 2026.</p>
-      </div>
-    </div>
-
-    <!-- SOI Asia / DHASH Banner -->
-    <div class="erasmus-banner reveal reveal-d2" style="margin-top:1.5rem;background:linear-gradient(135deg, #163a2e 0%, #10281f 100%);border-color:rgba(52,211,153,.2);">
-      <div class="erasmus-flag">🌏</div>
-      <div class="erasmus-body">
-        <h3>SOI Asia / DHASH — Digital Cultural Heritage</h3>
-        <p>Research Contributor to <strong style="color:#6ee7b7;">DHASH</strong>, a SOI Asia project on digital cultural heritage and open science, collaborating with researchers across the Asia-Pacific. Presented DHASH work at a project showcase in Yokohama, Japan (2025) and at the Asian Institute of Technology, Thailand, and presented at APAN 62's E-Culture Working Group. Also a participant in AI3 (Asian Internet Interconnection Initiatives) in Malaysia and the Philippines, and EBA Minamata fieldwork in Japan.</p>
-      </div>
-    </div>
-
-    <div style="text-align:center;margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-      <a href="https://scholar.google.com/citations?user=6ObsaHgAAAAJ&hl=en" target="_blank" class="btn-outline" style="color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.15);">View Google Scholar profile ↗</a>
-      <a href="#" target="_blank" class="btn-outline" style="color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.15);" title="Add ORCID link">View ORCID iD ↗</a>
+<section class="section" id="work">
+  <div class="wrap">
+    <h2><svg class="mark" viewBox="0 0 6 6" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h6v6h-6zM1 1h1v1h-1zM4 1h1v1h-1zM1 2h2v1h-2zM4 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1z"/></svg>Work</h2>
+    <div class="work">
+      <article class="wide">
+        <img class="shot" src="images/home/lpbmis-training.webp" width="1400" height="1050" loading="lazy" alt="Four people on stage at a training session, with a slide reading Local Project Bank Management Information System behind them">
+        <h3>Project Bank Management Information System</h3>
+        <p>A nationwide system that local and provincial governments use to track their projects. I worked on its design and rollout, and trained policy makers and government staff to use it.</p>
+        <p class="meta">National Planning Commission, Nepal. <a class="link" href="projectBank.html">About the project</a></p>
+      </article>
+      <article>
+        <img class="shot shot-fit" src="images/home/district-map.webp" loading="lazy" alt="Map of Nepal's districts shaded by number of students, darkest around Kathmandu">
+        <h3>Admission priorities at Pulchowk Campus</h3>
+        <p>An interactive dashboard of who applies, from where and for which programme. The map shows students per district in 2077 BS. Built with Suraj Kalu and Yatru Magar, supervised by Asst. Prof. Aman Shakya.</p>
+        <p class="meta">M.Sc. project, Pulchowk Campus. <a class="link" href="InfoViz/dashboard.html">Open the dashboard</a></p>
+      </article>
+      <article class="wide">
+        <img class="shot shot-short" src="images/home/greencoins-interface.webp" width="994" height="404" loading="lazy" alt="Green Partner Interface home page with the Walkman and Green Coins logos">
+        <h3>Green Coins</h3>
+        <p>A climate-tech social enterprise I co-founded and ran as CTO, in partnership with the UNDP Accelerator Lab. We built Walkman, Hariyobazar and the GreenPartner Interface.</p>
+        <p class="meta">Green Coins Pvt. Ltd. <a class="link" href="greencoins.html">About Green Coins</a></p>
+      </article>
+      <article>
+        <h3>Samsung Innovation Campus</h3>
+        <p>I design and teach the coding, data science and big data analytics courses for engineering students at Pulchowk Campus.</p>
+        <p class="meta">Institute of Engineering. <a class="link" href="https://pcampus.edu.np" target="_blank" rel="noopener">Pulchowk Campus</a></p>
+      </article>
     </div>
   </div>
 </section>
 
-<div class="divider" style="background:rgba(255,255,255,.06);"></div>
-
-<!-- ════ WORK ════ -->
-<section id="work" class="section-pad">
-  <div class="container-w">
-    <div class="reveal">
-      <span class="eyebrow">Work</span>
-      <h2 class="section-title">Delivered Projects</h2>
-      <p class="section-subtitle">From government information systems to climate-tech platforms and technical education — a selection of impactful projects built across sectors.</p>
-    </div>
-
-    <div class="work-grid reveal reveal-d1">
-
-      <div class="work-card">
-        <div class="work-card-img" style="background:#eef2ff;">
-          <span>🎓</span>
-        </div>
-        <div class="work-card-body">
-          <div class="work-card-client">Institute of Engineering, TU — Instructor</div>
-          <div class="work-card-title">Samsung Innovation Campus</div>
-          <div class="work-card-desc">Design and deliver SIC coursework in coding, data science, and big data analytics for engineering students at Pulchowk Campus, IOE.</div>
-          <div class="work-card-tags">
-            <span class="tag tag-blue">Teaching</span>
-            <span class="tag tag-ink">Data Science</span>
-            <span class="tag tag-gold">Curriculum Design</span>
-            <span class="tag tag-green"><a class="blue" href="pcampus.edu.np">details</a></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <div class="work-card-img" style="background:#f0f4ff;">
-          <img src="images/project_bank_logo.png" alt="Project Bank MIS" style="width:100%;height:180px;object-fit:contain;padding:1.5rem;">
-        </div>
-        <div class="work-card-body">
-          <div class="work-card-client">National Planning Commission, Nepal</div>
-          <div class="work-card-title">Local/Provincial Project Bank Management Information System</div>
-          <div class="work-card-desc">Designed and deployed a nationwide MIS enabling government project tracking at local and provincial levels. Delivered orientation and training to policy makers and government employees across Nepal.</div>
-          <div class="work-card-tags">
-            <span class="tag tag-blue">Government</span>
-            <span class="tag tag-ink">MIS</span>
-            <span class="tag tag-gold">Policy</span>
-            <span class="tag tag-ink"><a class="blue" href="projectBank.html">details</a></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <div class="work-card-img" style="background:#f0fdf4;">
-          <img src="images/greencoins_logo.png" alt="GreenCoins" style="width:100%;height:180px;object-fit:contain;padding:1.5rem;">
-        </div>
-        <div class="work-card-body">
-          <div class="work-card-client">Green Coins Pvt. Ltd. — Co-founder &amp; CTO</div>
-          <div class="work-card-title">GreenCoins — Climate-Tech Social Enterprise</div>
-          <div class="work-card-desc">Co-founded a social business with UNDP Accelerator Lab partnership. Built platforms including Walkman, Hariyobazar, and GreenPartner Interface. Winner at Climate Launchpad Nepal; Top 11 in South Asia.</div>
-          <div class="work-card-tags">
-            <span class="tag tag-green">Climate Tech</span>
-            <span class="tag tag-blue">UNDP</span>
-            <span class="tag tag-gold">Startup</span>
-            <span class="tag tag-ink"><a class="blue" href="greencoins.html">details</a></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <div class="work-card-img" style="background:#fafafa;">
-          <img src="images/infoviz.png" alt="Info Viz" style="width:100%;height:180px;object-fit:contain;padding:1.5rem;">
-        </div>
-        <div class="work-card-body">
-          <div class="work-card-client">MSDSA · Pulchowk Campus</div>
-          <div class="work-card-title">Visualisation of Priorities at Pulchowk Campus</div>
-          <div class="work-card-desc">Interactive data visualisation dashboard developed for academic decision-making. Supervised by Asst. Prof. Aman Shakya, with team members Suraj Kalu and Yatru Magar.</div>
-          <div class="work-card-tags">
-            <span class="tag tag-blue">Data Viz</span>
-            <span class="tag tag-ink">Dashboard</span>
-            <span class="tag tag-ink"><a class="blue" href="InfoViz/dashboard.html">details</a></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- <div class="work-card">
-        <div class="work-card-img" style="background:#fef9f0;">
-          <img src="images/work-4.jpg" alt="Nextlite" style="width:100%;height:180px;object-fit:cover;">
-        </div>
-        <div class="work-card-body">
-          <div class="work-card-client">Nextlite</div>
-          <div class="work-card-title">Custom Video Editing &amp; Upload Web App</div>
-          <div class="work-card-desc">Built a full-stack web application for professional video editing and cloud upload workflows. Implemented custom processing pipelines for media management.</div>
-          <div class="work-card-tags">
-            <span class="tag tag-blue">Node.js</span>
-            <span class="tag tag-ink">Web App</span>
-            <span class="tag tag-gold">Media</span>
-          </div>
-        </div>
-      </div> -->
-
+<section class="section" id="awards">
+  <div class="wrap rail">
+    <h2><svg class="mark" viewBox="0 0 6 6" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h6v6h-6zM2 1h2v1h-2zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM1 4h3v1h-3z"/></svg>Awards</h2>
+    <div>
+      <ul class="rows">
+        <li><span class="num">2026</span><div><h3>Erasmus+ research mobility</h3><p>University of Sannio, Italy, structural dynamic testing</p></div></li>
+        <li><span class="num">2020</span><div><h3>Climate Launchpad Nepal, first runner-up</h3><p>National climate competition, with Green Coins</p></div></li>
+        <li><span class="num">2020</span><div><h3>Climate Launchpad South Asia, top 11</h3><p>Regional climate innovation programme</p></div></li>
+        <li><span class="num">2019</span><div><h3>Startup ICT Award, top 5</h3><p>Nepal ICT startup competition</p></div></li>
+      </ul>
+      <h3 class="sub">Earlier roles and results</h3>
+      <ul class="rows">
+        <li><span class="num">2023–2024</span><div><h3>Consultant engineer, National Planning Commission</h3><p>Orientation and training on the project bank system for government staff at local and provincial level</p></div></li>
+        <li><span class="num">2022</span><div><h3>IOE Football Cup, first place</h3><p>Institute of Engineering, Nepal</p></div></li>
+        <li><span class="num">2019</span><div><h3>Belt and Road Entrepreneurial Stories, top 20</h3><p>International entrepreneurship competition, China</p></div></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- ════ AWARDS + PAST EXPERIENCE ════ -->
-<section id="awards" class="section-pad">
-  <div class="container-w">
-    <div class="reveal">
-      <span class="eyebrow">Awards &amp; Recognition</span>
-      <h2 class="section-title">Achievements</h2>
-    </div>
-
-    <div class="awards-grid reveal reveal-d1">
-
-      <div class="award-card" style="border-color:var(--accent-lt);background:var(--accent-lt);">
-        <div class="award-icon">🇮🇹</div>
-        <div class="award-title">Erasmus+ Research Mobility</div>
-        <div class="award-event">University of Sannio, Italy · Structural Dynamic Testing</div>
-        <div class="award-year">2024–2026</div>
+<!-- Gallery: each photo shows once its file exists in images/gallery/.
+     The section and its menu links stay hidden while there are no photos. -->
+<section class="section" id="gallery" data-gallery hidden>
+  <div class="wrap rail">
+    <h2><svg class="mark" viewBox="0 0 6 6" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h6v6h-6zM1 1h2v1h-2zM4 1h1v1h-1zM2 2h2v1h-2zM1 3h4v1h-4zM1 4h3v1h-3z"/></svg>Gallery</h2>
+    <div>
+      <div class="filters">
+        <button class="btn btn-small" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="btn btn-small" type="button" data-filter="research" aria-pressed="false">Research and travel</button>
+        <button class="btn btn-small" type="button" data-filter="teaching" aria-pressed="false">Teaching</button>
+        <button class="btn btn-small" type="button" data-filter="personal" aria-pressed="false">Personal</button>
       </div>
-
-      <div class="award-card">
-        <div class="award-pos">2</div>
-        <div class="award-icon">🌍</div>
-        <div class="award-title">Climate Launchpad Nepal — 1st Runner-Up</div>
-        <div class="award-event">Green Coins · National Climate Competition</div>
-        <div class="award-year">2020</div>
-      </div>
-
-      <div class="award-card">
-        <div class="award-pos">11</div>
-        <div class="award-icon">🌏</div>
-        <div class="award-title">Climate Launchpad South Asia — Top 11</div>
-        <div class="award-event">Regional Climate Innovation Programme</div>
-        <div class="award-year">2020</div>
-      </div>
-
-      <div class="award-card">
-        <div class="award-pos">5</div>
-        <div class="award-icon">🏆</div>
-        <div class="award-title">Startup ICT Award — Top 5</div>
-        <div class="award-event">Nepal ICT Startup Competition</div>
-        <div class="award-year">2019</div>
-      </div>
-
-      <!-- <div class="award-card">
-        <div class="award-icon">🇮🇹</div>
-        <div class="award-title">Erasmus+ International Mobility Grant</div>
-        <div class="award-event">Research stay in Italy · Thesis on Solar Radiation &amp; ANN</div>
-        <div class="award-year">2020–2021</div>
-      </div> -->
-
-    </div>
-
-    <!-- Past Experience -->
-    <div class="past-heading reveal">
-      <h3>Past Experience</h3>
-      <span>Earlier roles &amp; recognition, kept here for the full record</span>
-    </div>
-
-    <div class="past-grid reveal reveal-d1">
-      <div class="past-card">
-        <div class="past-year">2023–2024</div>
-        <div class="past-title">Consultant Engineer</div>
-        <div class="past-desc">National Planning Commission, Nepal — delivered orientation and training on the Local/Provincial Project Bank Management Information System (LPBMIS/PPBMIS) to government employees at local and provincial level.</div>
-      </div>
-
-      <div class="past-card">
-        <div class="past-year">2022</div>
-        <div class="past-title">IoE Football Cup — First Place</div>
-        <div class="past-desc">Institute of Engineering, Nepal.</div>
-      </div>
-
-      <div class="past-card">
-        <div class="past-year">2019</div>
-        <div class="past-title">Belt and Road Entrepreneurial Stories — Top 20</div>
-        <div class="past-desc">International Entrepreneurship Competition, China.</div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ════ GALLERY ════ -->
-<section id="gallery" class="section-pad">
-  <div class="container-w">
-    <div class="reveal">
-      <span class="eyebrow">Gallery</span>
-      <h2 class="section-title">Moments &amp; Milestones</h2>
-      <p class="section-subtitle">A mix of research travel, fieldwork, teaching, and personal moments.</p>
-    </div>
-
-    <div class="gallery-filters reveal reveal-d1">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="research">Research &amp; Travel</button>
-      <button class="filter-btn" data-filter="teaching">Teaching &amp; Campus</button>
-      <button class="filter-btn" data-filter="personal">Personal</button>
-    </div>
-
-    <div class="gallery-grid reveal reveal-d1">
-      <!-- Add / replace photos here — repeat this figure block for each new photo -->
-      <figure class="gallery-item" data-category="research">
-        <img src="images/gallery/dhash-yokohama.jpg" alt="DHASH project showcase, Yokohama, Japan" loading="lazy">
-        <figcaption>DHASH project showcase — Yokohama, Japan (2025)</figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-category="research">
-        <img src="images/gallery/sannio-lab.jpg" alt="Civil Structures Laboratory, University of Sannio" loading="lazy">
-        <figcaption>Civil Structures Lab, University of Sannio, Italy</figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-category="teaching">
-        <img src="images/gallery/sic-classroom.jpg" alt="Samsung Innovation Campus classroom" loading="lazy">
-        <figcaption>Teaching a Samsung Innovation Campus session</figcaption>
-      </figure>
-
-      <figure class="gallery-item" data-category="personal">
-        <img src="images/gallery/wedding.jpg" alt="Wedding, Kathmandu" loading="lazy">
-        <figcaption>Wedding day, Kathmandu (2026)</figcaption>
-      </figure>
-
-      <!-- add more <figure class="gallery-item" data-category="research|teaching|personal"> blocks as needed -->
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ════ INSIGHTS (BLOG) ════ -->
-<section id="insights" class="section-pad">
-  <div class="container-w">
-    <div class="reveal">
-      <span class="eyebrow">Insights</span>
-      <h2 class="section-title">Writing &amp; Tutorials</h2>
-      <p class="section-subtitle">Technical writing on cloud infrastructure, data visualisation, and engineering topics.</p>
-    </div>
-
-    <div class="insights-grid reveal reveal-d1">
-
-      <div class="insight-card">
-        <img src="images/aws-blog/hdfs-yarn-ec2.png" alt="Hadoop on AWS" class="insight-img">
-        <div class="insight-body">
-          <div class="insight-cat">Cloud Infrastructure</div>
-          <div class="insight-title">How to Setup a Hadoop Cluster and Configure on AWS</div>
-          <div class="insight-desc">Step-by-step guide to provisioning EC2 instances, configuring HDFS, YARN, and deploying Apache Hadoop in a multi-node cluster on Amazon Web Services.</div>
-          <a href="blog-aws.html" class="insight-link">Read article →</a>
-        </div>
-      </div>
-
-      <div class="insight-card">
-        <img src="images/dataviz-blog/Designer.png" alt="Data Visualisation" class="insight-img" style="object-fit:cover;height:180px;">
-        <div class="insight-body">
-          <div class="insight-cat">Data Science</div>
-          <div class="insight-title">Data Visualisation: History, Evolution &amp; Modern Practice</div>
-          <div class="insight-desc">An exploration of how data visualisation has evolved from early statistical graphics to modern interactive dashboards — and why it matters for communicating research.</div>
-          <a href="blog-dataviz.html" class="insight-link">Read article →</a>
-        </div>
-      </div>
-
-      <div class="insight-card" style="border-style:dashed;background:var(--paper);">
-        <div class="insight-body" style="justify-content:center;align-items:center;min-height:280px;text-align:center;">
-          <div style="font-size:2rem;margin-bottom:1rem;">✍️</div>
-          <div class="insight-title" style="color:var(--ink-muted);">More articles coming soon</div>
-          <div class="insight-desc" style="text-align:center;">Working on posts about vision-based structural monitoring, digital cultural heritage, and teaching data science at IoE.</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-
-
-<!-- ════ CONTACT ════ -->
-<section id="contact" class="section-pad">
-  <div class="container-w">
-    <div class="contact-inner">
-      <div>
-        <span class="eyebrow">Contact</span>
-        <h2 class="section-title">Get in Touch</h2>
-        <p class="section-subtitle">Open to research collaborations, speaking invitations, consulting enquiries, and teaching opportunities.</p>
-
-        <div class="phd-banner">
-          🎓 Currently seeking PhD positions in computer vision, structural health monitoring, and AI for infrastructure / digital heritage — happy to discuss potential collaborations.
-        </div>
-
-        <div class="contact-details">
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="ion-ios-location-outline"></i></div>
-            <div class="contact-item-text">
-              <small>Location</small>
-              <span>Kageshwori Manohara, Kathmandu, Nepal</span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="ion-ios-telephone-outline"></i></div>
-            <div class="contact-item-text">
-              <small>Phone</small>
-              <span>+977-9849****75</span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="ion-ios-email-outline"></i></div>
-            <div class="contact-item-text">
-              <small>Email</small>
-              <span>sushant.chalise@pcampus.edu.np</span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5z"/></svg>
-            </div>
-            <div class="contact-item-text">
-              <small>Google Scholar</small>
-              <span><a href="https://scholar.google.com/citations?user=6ObsaHgAAAAJ&hl=en" target="_blank" style="color:#60a5fa;">View publications ↗</a></span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon">
-              <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M128,0C57.3,0,0,57.3,0,128s57.3,128,128,128,128-57.3,128-128S198.7,0,128,0Z"/></svg>
-            </div>
-            <div class="contact-item-text">
-              <small>ORCID</small>
-              <span><a href="https://orcid.org/0009-0002-0922-6586" target="_blank" style="color:#60a5fa;" title="Add ORCID link">Add your ORCID iD ↗</a></span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <p style="font-size:0.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1.5rem;">Also find me at</p>
-        <div style="display:flex;flex-direction:column;gap:0.75rem;">
-          <a href="https://www.linkedin.com/in/sushant-chalise/" target="_blank" style="display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:8px;color:rgba(255,255,255,.6);font-size:.9rem;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(255,255,255,.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
-            <i class="ion-social-linkedin" style="font-size:1.25rem;color:#0a66c2;"></i>
-            LinkedIn — Sushant Chalise
-          </a>
-          <a href="https://www.facebook.com/sushantwith.direction/" target="_blank" style="display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:8px;color:rgba(255,255,255,.6);font-size:.9rem;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(255,255,255,.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
-            <i class="ion-social-facebook" style="font-size:1.25rem;color:#1877f2;"></i>
-            Facebook — Sushant Chalise
-          </a>
-          <a href="https://www.instagram.com/sushantchalise/" target="_blank" style="display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:8px;color:rgba(255,255,255,.6);font-size:.9rem;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(255,255,255,.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
-            <i class="ion-social-instagram" style="font-size:1.25rem;color:#e4405f;"></i>
-            Instagram — @sushantchalise
-          </a>
-        </div>
-
-        <!-- Certifications -->
-        <div style="margin-top:2rem;">
-          <p style="font-size:0.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1rem;">Certifications</p>
-          <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
-            <span class="tag tag-blue">CCNA 200-215</span>
-            <span class="tag" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);">Neural Networks &amp; Deep Learning</span>
-            <span class="tag" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);">Data Scientist's Toolbox</span>
-            <span class="tag" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);">R Programming</span>
-            <span class="tag" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);">IT Infrastructure</span>
-            <span class="tag" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);">Computer Networking</span>
-          </div>
-        </div>
+      <div class="photos">
+        <!-- To add a photo, copy one <figure> block. Categories: research, teaching, personal -->
+        <figure data-category="research" hidden><img data-src="images/gallery/dhash-yokohama.jpg" alt="DHASH project showcase in Yokohama, Japan"><figcaption>DHASH project showcase, Yokohama, Japan, 2025</figcaption></figure>
+        <figure data-category="research" hidden><img data-src="images/gallery/sannio-lab.jpg" alt="Civil Structures Laboratory at the University of Sannio"><figcaption>Civil Structures Laboratory, University of Sannio, Italy</figcaption></figure>
+        <figure data-category="teaching" hidden><img data-src="images/gallery/sic-classroom.jpg" alt="Samsung Innovation Campus classroom"><figcaption>Teaching a Samsung Innovation Campus session</figcaption></figure>
+        <figure data-category="personal" hidden><img data-src="images/gallery/wedding.jpg" alt="Wedding day in Kathmandu"><figcaption>Wedding day, Kathmandu, 2026</figcaption></figure>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ════ FOOTER ════ -->
-<footer id="footer">
-  <div class="container-w">
-    <div class="footer-inner">
-      <span class="footer-brand">Sushant Chalise</span>
-      <div class="footer-links">
-        <a href="#hero">Home</a>
-        <a href="#research">Research</a>
-        <a href="#work">Work</a>
-        <a href="#gallery">Gallery</a>
-        <a href="CV_Sushant.pdf" target="_blank">CV</a>
-      </div>
-      <span class="footer-copy">© 2026 Sushant Chalise · Kathmandu, Nepal</span>
+<section class="section" id="insights">
+  <div class="wrap rail">
+    <h2><svg class="mark" viewBox="0 0 6 6" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h6v6h-6zM4 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM1 3h2v1h-2zM1 4h2v1h-2zM4 4h1v1h-1z"/></svg>Writing</h2>
+    <div>
+      <ul class="posts">
+        <li>
+          <img src="images/aws-blog/hdfs-yarn-ec2.png" width="619" height="355" loading="lazy" alt="Hadoop HDFS, Hadoop YARN and Amazon EC2 logos">
+          <div><h3><a class="link" href="blog-aws.html">How to set up a Hadoop cluster on AWS</a></h3>
+          <p>Provisioning EC2 instances, configuring HDFS and YARN, and running Hadoop across several nodes</p></div>
+        </li>
+        <li>
+          <img src="images/dataviz-blog/coxcombchart.jpg" width="378" height="434" loading="lazy" alt="Florence Nightingale's polar area chart of deaths in the Crimean War">
+          <div><h3><a class="link" href="blog-dataviz.html">Data visualisation, its history and modern practice</a></h3>
+          <p>From early statistical graphics to interactive dashboards, and why it matters for communicating research</p></div>
+        </li>
+      </ul>
+      <p>I'm working on posts about vision-based structural monitoring, digital cultural heritage and teaching data science at IOE.</p>
     </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap rail">
+    <h2><svg class="mark" viewBox="0 0 6 6" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h6v6h-6zM1 1h1v1h-1zM3 1h1v1h-1zM3 2h1v1h-1zM1 3h3v1h-3zM2 4h3v1h-3z"/></svg>Contact</h2>
+    <div>
+      <p class="contact-lead">I'm looking for a PhD position in computer vision, structural health monitoring, or AI for infrastructure and digital heritage. I'm also open to research collaborations, talks, consulting and teaching.</p>
+      <div class="actions"><a class="btn btn-main" href="mailto:sushant.chalise@pcampus.edu.np">Email me</a></div>
+      <dl class="contact">
+        <div><dt>Email</dt><dd><a class="link" href="mailto:sushant.chalise@pcampus.edu.np">sushant.chalise@pcampus.edu.np</a></dd></div>
+        <div><dt>ORCID</dt><dd><a class="link" href="https://orcid.org/0009-0002-0922-6586" target="_blank" rel="noopener">0009-0002-0922-6586</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a class="link" href="https://www.linkedin.com/in/sushant-chalise/" target="_blank" rel="noopener">sushant-chalise</a></dd></div>
+        <div><dt>Location</dt><dd>Kageshwori Manohara, Kathmandu, Nepal</dd></div>
+        <div><dt>Facebook</dt><dd><a class="link" href="https://www.facebook.com/sushantwith.direction/" target="_blank" rel="noopener">sushantwith.direction</a></dd></div>
+        <div><dt>Scholar</dt><dd><a class="link" href="https://scholar.google.com/citations?user=6ObsaHgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a></dd></div>
+        <div><dt>Instagram</dt><dd><a class="link" href="https://www.instagram.com/sushantchalise/" target="_blank" rel="noopener">@sushantchalise</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sushant Chalise, Kathmandu</span>
+    <nav aria-label="Footer">
+      <a href="#research">Research</a>
+      <a href="#work">Work</a>
+      <a href="#gallery" data-gallery hidden>Gallery</a>
+      <a href="CV_Sushant.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
   </div>
 </footer>
 
-<!-- JS Libraries -->
-<script src="lib/jquery/jquery.min.js"></script>
-<script src="lib/jquery/jquery-migrate.min.js"></script>
-<script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="lib/typed/typed.js"></script>
-
 <script>
-/* ── Navbar scroll shadow ── */
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
-});
+/* Mobile menu */
+(() => {
+  const button = document.querySelector('.nav-toggle');
+  const links = document.getElementById('nav-links');
+  const set = open => { links.classList.toggle('open', open); button.setAttribute('aria-expanded', open); };
+  button.addEventListener('click', () => set(!links.classList.contains('open')));
+  links.addEventListener('click', event => { if (event.target.closest('a')) set(false); });
+})();
 
-/* ── Scroll reveal ── */
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('up'), i * 80);
-      revealObs.unobserve(e.target);
-    }
+/* Gallery: show a photo only when its file loads */
+(() => {
+  const photos = [...document.querySelectorAll('.photos figure')];
+  let filter = 'all';
+  const draw = () => photos.forEach(photo => {
+    photo.hidden = !photo.dataset.ready || (filter !== 'all' && photo.dataset.category !== filter);
   });
-}, { threshold: 0.09 });
-document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-/* ── Mobile nav ── */
-function toggleMobileNav() {
-  const mn = document.getElementById('mobile-nav');
-  mn.style.display = mn.style.display === 'none' ? 'block' : 'none';
-}
-
-/* ── Gallery filter ── */
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    document.querySelectorAll('.gallery-item').forEach(item => {
-      item.style.display = (filter === 'all' || item.dataset.category === filter) ? '' : 'none';
+  photos.forEach(photo => {
+    const img = photo.querySelector('img');
+    img.addEventListener('load', () => {
+      photo.dataset.ready = 'yes';
+      document.querySelectorAll('[data-gallery]').forEach(el => { el.hidden = false; });
+      draw();
     });
+    img.src = img.dataset.src;
   });
-});
+  const buttons = document.querySelectorAll('[data-filter]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    buttons.forEach(other => other.setAttribute('aria-pressed', other === button));
+    draw();
+  }));
+})();
+
+/* Hero: a three-storey shear frame, solved step by step.
+   Each floor is pulled back by the columns above and below it. */
+(() => {
+  const frame = document.getElementById('frame');
+  const floors = [1, 2, 3].map(i => frame.querySelector(`[data-floor="${i}"]`));
+  const columns = document.getElementById('cols');
+  const traces = [1, 2, 3].map(i => document.querySelector(`[data-trace="${i}"]`));
+  const reading = document.getElementById('reading');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const CENTRE = 280, HALF = 118, GROUND = 386, LEVEL = [288, 190, 92];
+  const STIFF = 127, DAMP_AIR = .35, DAMP_STEEL = .004;   // first mode near 0.8 Hz
+  const STEP = 1 / 240, SPAN = 8, LIMIT = 84, MM = .25;   // MM: model millimetres per pixel
+
+  const x = [0, 0, 0], v = [0, 0, 0];
+  let time = 0, log = [[0, 0, 0, 0]], held = null, running = false, last = 0, spare = 0;
+
+  function step() {
+    const pull = [0, 0, 0];
+    for (let i = 0; i < 3; i++) {
+      const below = i ? i - 1 : null;
+      const dx = x[i] - (below === null ? 0 : x[below]);
+      const dv = v[i] - (below === null ? 0 : v[below]);
+      const force = STIFF * (dx + DAMP_STEEL * dv);
+      pull[i] -= force;
+      if (below !== null) pull[below] += force;
+    }
+    for (let i = 0; i < 3; i++) {
+      if (held && held.floor === i) {
+        x[i] += (held.x - x[i]) * .08; v[i] = 0;
+      } else {
+        v[i] += (pull[i] - DAMP_AIR * v[i]) * STEP;
+        x[i] += v[i] * STEP;
+      }
+    }
+    time += STEP;
+  }
+
+  function record() {
+    log.push([time, x[0], x[1], x[2]]);
+    while (log.length > 2 && log[1][0] < time - SPAN) log.shift();
+  }
+
+  function draw() {
+    floors.forEach((floor, i) => floor.setAttribute('transform', `translate(${x[i].toFixed(2)} 0)`));
+    let d = '';
+    for (let i = 0; i < 3; i++) {
+      const y0 = i ? LEVEL[i - 1] : GROUND, y1 = LEVEL[i], mid = (y0 + y1) / 2;
+      const a = i ? x[i - 1] : 0, b = x[i];
+      for (const side of [-HALF, HALF]) {
+        const x0 = CENTRE + side + a, x1 = CENTRE + side + b;
+        d += `<path d="M${x0.toFixed(1)} ${y0}C${x0.toFixed(1)} ${mid} ${x1.toFixed(1)} ${mid} ${x1.toFixed(1)} ${y1}"/>`;
+      }
+    }
+    columns.innerHTML = d;
+    traces.forEach((path, i) => {
+      path.setAttribute('d', 'M' + log.map(p =>
+        `${(480 - (time - p[0]) / SPAN * 480).toFixed(1)} ${(48 - p[i + 1] / LIMIT * 44).toFixed(1)}`).join('L'));
+    });
+    const mm = x[2] * MM;
+    reading.textContent = `${mm < -.05 ? '−' : ' '}${Math.abs(mm).toFixed(1)} mm`;
+  }
+
+  const moving = () => held || x.some(n => Math.abs(n) > .15) || v.some(n => Math.abs(n) > .6);
+
+  function tick(now) {
+    spare += Math.min((now - last) / 1000, .05); last = now;
+    while (spare >= STEP) { step(); spare -= STEP; }
+    record(); draw();
+    if (moving()) requestAnimationFrame(tick);
+    else { x.fill(0); v.fill(0); draw(); running = false; }
+  }
+  function start() {
+    if (running) return;
+    running = true; last = performance.now(); spare = 0;
+    requestAnimationFrame(tick);
+  }
+  function push() {
+    v[2] += 460;
+    if (!still) return start();
+    /* Reduced motion: work out the next few seconds and show the result */
+    for (let i = 0; i < 6 * 240; i++) { step(); if (i % 4 === 0) record(); }
+    draw();
+  }
+
+  document.getElementById('push').addEventListener('click', push);
+
+  const pointerX = event => {
+    const box = frame.getBoundingClientRect();
+    return (event.clientX - box.left) / box.width * 560;
+  };
+  floors.forEach((floor, i) => {
+    const grab = floor.querySelector('.grab');
+    const reach = LIMIT * (i + 1) / 3;
+    let from = 0;
+    grab.addEventListener('pointerdown', event => {
+      grab.setPointerCapture(event.pointerId);
+      from = pointerX(event) - x[i];
+      held = { floor: i, x: x[i] };
+      start();
+    });
+    grab.addEventListener('pointermove', event => {
+      if (held && held.floor === i) held.x = Math.max(-reach, Math.min(reach, pointerX(event) - from));
+    });
+    for (const end of ['pointerup', 'pointercancel']) grab.addEventListener(end, () => { held = null; });
+  });
+
+  push();
+})();
 </script>
 </body>
 </html>
